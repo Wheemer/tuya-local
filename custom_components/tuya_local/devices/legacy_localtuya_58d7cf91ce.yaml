@@ -1,0 +1,22 @@
+name: Switch with numeric timer on DP7
+entities:
+  - entity: switch
+    name: Switch 1
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+  - entity: number
+    name: Switch 1 Timer
+    category: config
+    icon: mdi:timer
+    dps:
+      - id: 7
+        name: value
+        type: integer
+        unit: s
+        range:
+          min: 0
+          max: 86400
+        mapping:
+          - step: 1

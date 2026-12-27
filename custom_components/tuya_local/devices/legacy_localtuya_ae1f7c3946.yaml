@@ -1,0 +1,53 @@
+name: Socket with timer and power memory controls
+entities:
+  - entity: switch
+    name: Switch 1
+    class: outlet
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+  - entity: number
+    name: Switch 1 Timer
+    category: config
+    icon: mdi:timer
+    dps:
+      - id: 9
+        name: value
+        type: integer
+        unit: s
+        range:
+          min: 0
+          max: 86400
+        mapping:
+          - step: 1
+  - entity: select
+    name: Power-on behavior
+    category: config
+    icon: mdi:circle-double
+    dps:
+      - id: 38
+        name: option
+        type: string
+        mapping:
+          - dps_val: memory
+            value: Last State
+          - dps_val: 'off'
+            value: 'OFF'
+          - dps_val: 'on'
+            value: 'ON'
+  - entity: select
+    name: Switch Type
+    category: config
+    icon: mdi:electric-switch
+    dps:
+      - id: 47
+        name: option
+        type: string
+        mapping:
+          - dps_val: button
+            value: Button
+          - dps_val: flip
+            value: Flip
+          - dps_val: sync
+            value: Sync

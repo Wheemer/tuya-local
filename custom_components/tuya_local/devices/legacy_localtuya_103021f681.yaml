@@ -1,0 +1,23 @@
+name: Computer power switch with reset selector
+entities:
+  - entity: switch
+    name: Switch 1
+    class: outlet
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+  - entity: select
+    name: Reset
+    category: config
+    dps:
+      - id: 101
+        name: option
+        type: string
+        mapping:
+          - dps_val: Reset
+            value: Normal Reset
+          - dps_val: forceReset
+            value: Force Reset
+          - dps_val: '0'
+            value: Idle

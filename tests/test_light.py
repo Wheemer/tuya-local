@@ -402,3 +402,103 @@ async def test_rgbhsv_invalid_colour_does_not_break_state_or_turn_on(
     dps["1"] = False
     await light.async_turn_on(hs_color=(0, 100), brightness=255)
     mock_device.async_set_properties.assert_called_once_with({"1": True})
+
+
+@pytest.mark.parametrize("mode", ["white", "scene", "music"])
+@pytest.mark.asyncio
+async def test_legacy_brightness_returns_to_white_mode(mode):
+    """Compatibility profiles leave effects when changing white brightness."""
+    from types import SimpleNamespace
+
+    values = {"1": True, "21": mode, "22": 500}
+    device = AsyncMock()
+    device.get_property = Mock(side_effect=values.get)
+    config = TuyaEntityConfig(
+        SimpleNamespace(name="test", config="test", config_type="test"),
+        {
+            "entity": "light",
+            "dps": [
+                {"id": 1, "name": "switch", "type": "boolean"},
+                {
+                    "id": 21,
+                    "name": "color_mode",
+                    "type": "string",
+                    "mapping": [
+                        {"dps_val": raw, "value": "brightness"}
+                        for raw in ["white", "scene", "music"]
+                    ],
+                },
+                {
+                    "id": 22,
+                    "name": "brightness",
+                    "type": "integer",
+                    "range": {"min": 10, "max": 1000},
+                },
+                {"id": 21, "name": "legacy_mode", "type": "string", "hidden": True},
+            ],
+        },
+    )
+    light = TuyaLocalLight(device, config)
+    await light.async_turn_on(brightness=128)
+    device.async_set_properties.assert_called_once_with({"21": "white", "22": 506})
+
+
+@pytest.mark.asyncio
+async def test_legacy_zero_saturation_uses_white_channel():
+    """A white HSV request keeps the legacy dedicated-white-channel behavior."""
+    from types import SimpleNamespace
+
+    values = {"1": True, "21": "colour", "22": 128, "24": "00000000000000"}
+    device = AsyncMock()
+    device.get_property = Mock(side_effect=values.get)
+    config = TuyaEntityConfig(
+        SimpleNamespace(name="test", config="test", config_type="test"),
+        {
+            "entity": "light",
+            "dps": [
+                {"id": 1, "name": "switch", "type": "boolean"},
+                {
+                    "id": 21,
+                    "name": "color_mode",
+                    "type": "string",
+                    "mapping": [
+                        {"dps_val": "white", "value": "white"},
+                        {"dps_val": "colour", "value": "hs"},
+                    ],
+                },
+                {
+                    "id": 22,
+                    "name": "brightness",
+                    "type": "integer",
+                    "range": {"min": 0, "max": 255},
+                },
+                {
+                    "id": 24,
+                    "name": "rgbhsv",
+                    "type": "hex",
+                    "format": [
+                        {
+                            "name": name,
+                            "bytes": size,
+                            "range": {"min": 0, "max": maximum},
+                        }
+                        for name, size, maximum in [
+                            ("r", 1, 255),
+                            ("g", 1, 255),
+                            ("b", 1, 255),
+                            ("h", 2, 360),
+                            ("s", 1, 255),
+                            ("v", 1, 255),
+                        ]
+                    ],
+                },
+                {"id": 21, "name": "legacy_mode", "type": "string", "hidden": True},
+            ],
+        },
+    )
+    light = TuyaLocalLight(device, config)
+    await light.async_turn_on(hs_color=(100, 0), brightness=128)
+    sent = device.async_set_properties.call_args.args[0]
+    assert sent["21"] == "white"
+    assert "22" in sent
+    assert "24" not in sent

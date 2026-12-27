@@ -1,0 +1,248 @@
+name: Dimmable light with scene controls
+entities:
+  - entity: light
+    dps:
+      - id: 20
+        name: switch
+        type: boolean
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 21
+        name: color_mode
+        type: string
+        mapping:
+          - dps_val: white
+            value: brightness
+          - dps_val: colour
+            value: brightness
+          - dps_val: scene
+            value: brightness
+          - dps_val: music
+            value: brightness
+      - id: 21
+        name: effect
+        type: string
+        mapping:
+          - dps_val: white
+            value: Default
+          - dps_val: colour
+            value: Mode Color
+          - dps_val: scene
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Mode Scene
+          - dps_val: scene
+            value: Night 1
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Night 2
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Read 1
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Read 2
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Meeting
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Working
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Leisure 1
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Leisure 2
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Soft
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Rainbow
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Colorful
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Beautiful
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Forest
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Dream
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: F Style
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: A Style
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Halloween
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Christmas
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Birthday
+            value_redirect: legacy_scene
+          - dps_val: scene
+            value: Wedding Anniversary
+            value_redirect: legacy_scene
+          - dps_val: music
+            value: Music
+      - id: 25
+        name: legacy_scene
+        type: string
+        hidden: true
+        mapping:
+          - dps_val: 000e0d0000000000000000c80000
+            value: Night 1
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Night 1
+          - dps_val: 000e0d00002e03e802cc00000000
+            value: Night 2
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Night 2
+          - dps_val: 010e0d0000000000000003e801f4
+            value: Read 1
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Read 1
+          - dps_val: 010e0d000084000003e800000000
+            value: Read 2
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Read 2
+          - dps_val: 020e0d0000000000000003e803e8
+            value: Meeting
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Meeting
+          - dps_val: 020e0d00001403e803e800000000
+            value: Working
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Working
+          - dps_val: 030e0d0000000000000001f401f4
+            value: Leisure 1
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Leisure 1
+          - dps_val: 030e0d0000e80383031c00000000
+            value: Leisure 2
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Leisure 2
+          - dps_val: 04464602007803e803e800000000464602007803e8000a00000000
+            value: Soft
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Soft
+          - dps_val: "05464601000003e803e800000000464601007803e803e800\
+                     00000046460100f003e803e800000000"
+            value: Rainbow
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Rainbow
+          - dps_val: "06464601000003e803e800000000464601007803e803e800\
+                     00000046460100f003e803e800000000464601003d03e803\
+                     e80000000046460100ae03e803e800000000464601011303\
+                     e803e800000000"
+            value: Colorful
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Colorful
+          - dps_val: "07464602000003e803e800000000464602007803e803e800\
+                     00000046460200f003e803e800000000464602003d03e803\
+                     e80000000046460200ae03e803e800000000464602011303\
+                     e803e800000000"
+            value: Beautiful
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Beautiful
+          - dps_val: "19464601007803e803e800000000464602006e0320025800\
+                     000000464602005a038403e800000000"
+            value: Forest
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Forest
+          - dps_val: "1c4646020104032003e800000000464602011802bc03e800\
+                     000000464602011303e803e800000000"
+            value: Dream
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Dream
+          - dps_val: "1e323201015e01f403e800000000323202003201f403e800\
+                     00000032320200a001f403e800000000"
+            value: F Style
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: F Style
+          - dps_val: "1f46460100dc02bc03e800000000464602006e0320025800\
+                     0000004646020014038403e800000000464601012703e802\
+                     ee0000000046460100000384028a00000000"
+            value: A Style
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: A Style
+          - dps_val: 28464601011303e803e800000000464601001e03e803e800000000
+            value: Halloween
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Halloween
+          - dps_val: "225a5a0100f003e803e8000000005a5a01003d03e803e800\
+                     000000464601000003e803e8000000005a5a0100ae03e803\
+                     e8000000005a5a01011303e803e800000000464601007803\
+                     e803e800000000"
+            value: Christmas
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Christmas
+          - dps_val: "20646401003d03e803e800000000646401007803e803e800\
+                     0000005a5a01011303e803e8000000005a5a0100ae03e803\
+                     e800000000646401003201f403e800000000646401000003\
+                     e803e800000000"
+            value: Birthday
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Birthday
+          - dps_val: 21323202015e01f403e800000000323202011303e803e800000000
+            value: Wedding Anniversary
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Wedding Anniversary
+          - value: Mode Scene
+            hidden: true
+      - id: 21
+        name: legacy_mode
+        type: string
+        hidden: true

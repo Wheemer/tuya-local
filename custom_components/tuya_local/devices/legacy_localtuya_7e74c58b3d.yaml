@@ -1,0 +1,154 @@
+name: Tank level monitor with separate threshold controls
+entities:
+  - entity: sensor
+    name: Liquid State
+    dps:
+      - id: 1
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Depth
+    icon: mdi:altimeter
+    dps:
+      - id: 2
+        name: sensor
+        type: integer
+        unit: m
+        mapping:
+          - scale: 100.0
+  - entity: number
+    name: Alarm Maximum
+    category: config
+    icon: mdi:pan-top-right
+    dps:
+      - id: 7
+        name: value
+        type: integer
+        unit: '%'
+        range:
+          min: 0
+          max: 100
+        mapping:
+          - step: 1.0
+        optional: true
+      - id: 7
+        name: available
+        type: integer
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: number
+    name: Alarm Minimum
+    category: config
+    icon: mdi:pan-bottom-left
+    dps:
+      - id: 8
+        name: value
+        type: integer
+        unit: '%'
+        range:
+          min: 0
+          max: 100
+        mapping:
+          - step: 1.0
+        optional: true
+      - id: 8
+        name: available
+        type: integer
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: number
+    name: Installation Height
+    category: config
+    icon: mdi:table-row-height
+    dps:
+      - id: 19
+        name: value
+        type: integer
+        unit: m
+        range:
+          min: 100
+          max: 3000
+        mapping:
+          - scale: 1000.0
+            step: 1.0
+        optional: true
+      - id: 19
+        name: available
+        type: integer
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: number
+    name: Maximum Liquid Depth
+    category: config
+    icon: mdi:arrow-collapse-down
+    dps:
+      - id: 21
+        name: value
+        type: integer
+        unit: m
+        range:
+          min: 100
+          max: 2900
+        mapping:
+          - scale: 1000.0
+            step: 1.0
+        optional: true
+      - id: 21
+        name: available
+        type: integer
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: sensor
+    name: Liquid Level
+    icon: mdi:altimeter
+    dps:
+      - id: 22
+        name: sensor
+        type: integer
+        unit: '%'
+  - entity: switch
+    name: Upper Alarm
+    category: config
+    icon: mdi:arrow-up-bold-box
+    dps:
+      - id: 14
+        name: switch
+        type: boolean
+        optional: true
+      - id: 14
+        name: available
+        type: boolean
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: switch
+    name: Lower Alarm
+    category: config
+    icon: mdi:arrow-down-bold-box
+    dps:
+      - id: 15
+        name: switch
+        type: boolean
+        optional: true
+      - id: 15
+        name: available
+        type: boolean
+        optional: true
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true

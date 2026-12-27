@@ -443,7 +443,8 @@ def test_actually_start(subject, mocker, patched_hass):
 
 
 def test_start_starts_when_ha_running(subject, patched_hass, mocker):
-    # Set up preconditions
+    # async_at_started checks the actual core state, not the cached property.
+    patched_hass.state = CoreState.running
     patched_hass.is_running = True
     listener = mocker.MagicMock()
     subject._startup_listener = listener

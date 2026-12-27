@@ -1,0 +1,146 @@
+name: Diffuser with separate mist and light controls
+entities:
+  - entity: binary_sensor
+    name: Fault
+    category: diagnostic
+    class: problem
+    dps:
+      - id: 12
+        name: sensor
+        type: bitfield
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+  - entity: select
+    name: Countdown
+    category: config
+    icon: mdi:timer-cog-outline
+    dps:
+      - id: 13
+        name: option
+        type: string
+        mapping:
+          - dps_val: '0'
+            value: '0'
+          - dps_val: '1'
+            value: 1 Hour
+          - dps_val: '2'
+            value: 2 Hours
+          - dps_val: '3'
+            value: 3 Hours
+  - entity: switch
+    name: Power
+    icon: mdi:power
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+  - entity: select
+    name: Mist
+    icon: mdi:weather-fog
+    dps:
+      - id: 103
+        name: option
+        type: string
+        mapping:
+          - dps_val: big
+            value: Strong
+          - dps_val: 'off'
+            value: 'Off'
+          - dps_val: small
+            value: Weak
+  - entity: sensor
+    name: Countdown Left
+    category: diagnostic
+    icon: mdi:timer-sand
+    dps:
+      - id: 14
+        name: sensor
+        type: integer
+        unit: min
+        class: measurement
+  - entity: light
+    name: Light
+    dps:
+      - id: 11
+        name: switch
+        type: boolean
+      - id: 111
+        name: brightness
+        type: integer
+        range:
+          min: 0
+          max: 255
+      - id: 109
+        name: color_mode
+        type: string
+        mapping:
+          - dps_val: white
+            value: white
+          - dps_val: colour
+            value: hs
+          - dps_val: scene
+            value: hs
+          - dps_val: music
+            value: white
+      - id: 108
+        name: rgbhsv
+        type: hex
+        format:
+          - name: r
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+          - name: g
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+          - name: b
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+          - name: v
+            bytes: 1
+            range:
+              min: 0
+              max: 255
+      - id: 110
+        name: effect
+        type: string
+        mapping:
+          - dps_val: '1'
+            value: Gradient
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Gradient
+          - dps_val: '2'
+            value: Solid
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Solid
+          - dps_val: '3'
+            value: Night light
+            constraint: legacy_mode
+            conditions:
+              - dps_val: scene
+                value: Night light
+      - id: 109
+        name: legacy_mode
+        type: string
+        hidden: true

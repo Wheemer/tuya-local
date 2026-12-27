@@ -66,6 +66,7 @@ class TuyaLocalLight(TuyaLocalEntity, LightEntity):
         self._rgbhsv_dps = dps_map.pop("rgbhsv", None)
         self._named_color_dps = dps_map.pop("named_color", None)
         self._effect_dps = dps_map.pop("effect", None)
+        self._legacy_mode_dps = dps_map.pop("legacy_mode", None)
         self._init_end(dps_map)
 
         # Set min and max color temp
@@ -168,6 +169,11 @@ class TuyaLocalLight(TuyaLocalEntity, LightEntity):
     def _brightness_control_by_hsv(self, target_mode=None):
         """Return whether brightness is controlled by HSV."""
         v_available = self._rgbhsv_dps and "v" in self._rgbhsv_dps.format["names"]
+        if self._legacy_mode_dps and target_mode is None:
+            return bool(
+                v_available
+                and self._legacy_mode_dps.get_value(self._device) == "colour"
+            )
         b_available = self._brightness_dps is not None
         current_raw_mode = target_mode or self.raw_color_mode
         current_mode = target_mode or self.color_mode
@@ -317,6 +323,18 @@ class TuyaLocalLight(TuyaLocalEntity, LightEntity):
             return best_match
 
     async def async_turn_on(self, **params):
+        hs = params.get(ATTR_HS_COLOR)
+        if (
+            self._legacy_mode_dps
+            and hs is not None
+            and hs[1] == 0
+            and ColorMode.WHITE in self.supported_color_modes
+        ):
+            # The legacy controls use the dedicated white channel for zero
+            # saturation rather than synthesizing white with RGB.
+            params = dict(params)
+            params.pop(ATTR_HS_COLOR)
+            params[ATTR_WHITE] = params.get(ATTR_BRIGHTNESS, self.brightness or 255)
         settings = {}
         color_mode = None
         _LOGGER.debug("Light turn_on: %s", params)
@@ -454,6 +472,21 @@ class TuyaLocalLight(TuyaLocalEntity, LightEntity):
                         settings,
                     ),
                 }
+        if (
+            self._legacy_mode_dps
+            and ATTR_BRIGHTNESS in params
+            and ATTR_HS_COLOR not in params
+            and not self._brightness_control_by_hsv(color_mode)
+        ):
+            # Legacy scene modes share the white-brightness DP. A brightness
+            # command must explicitly leave the scene, even when HA reports
+            # the same color mode for both.
+            color_mode = (
+                ColorMode.WHITE
+                if ColorMode.WHITE in self.supported_color_modes
+                else ColorMode.BRIGHTNESS
+            )
+
         if self._color_mode_dps:
             if color_mode:
                 _LOGGER.info(
