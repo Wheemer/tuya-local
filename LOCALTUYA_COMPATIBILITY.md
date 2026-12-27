@@ -61,3 +61,24 @@ separation. For example, a stock socket timer can be a time entity while its
 compatibility counterpart is a number; two fan switch variants differ in numeric
 versus select timers. Combining these profiles would break existing entity IDs
 or service interfaces. The private manifest selects the exact intended profile.
+
+## Restoring an offline device
+
+Choose Restore an existing device configuration in the setup flow and select
+its known compatibility profile. Supply the existing device ID, host, local key
+and protocol. The restore flow validates these inputs without a connection test.
+Runtime setup registers the profile's entities even if the first connection is
+unavailable, then its normal device monitor continues to retry. Restore is not
+evidence that the device has connected. Existing setup modes retain their live
+connection checks. The private migration manifest still defines the exact entity
+IDs to retain after registration.
+
+For a migrated display name which already contains the complete device name,
+the entity registry option `tuya_local.legacy_full_name: true` keeps the full
+name without an extra device prefix. Other entities retain the normal prefix.
+The compatibility siren supports duration through its existing alarm-period DP
+while retaining the separate alarm-period number entity. Scene and workbench
+timer DPs which are omitted from idle status reports are optional for matching.
+
+New restore labels and descriptions currently use English fallback text in all
+locale files; pre-existing field labels retain their available translations.

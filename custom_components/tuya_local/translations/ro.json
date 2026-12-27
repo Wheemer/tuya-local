@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Nume"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Adresă IP sau hostname",
+                    "device_id": "Device ID (sau Device ID al hub-ului pentru dispozitive conectate prin gateway)",
+                    "local_key": "Cheie locală",
+                    "protocol_version": "Versiunea protocolului (încercați auto dacă nu este cunoscută)",
+                    "poll_only": "Doar interogare (încercați dacă dispozitivul nu funcționează complet)",
+                    "device_cid": "Sub-device node_id sau uuid (pentru dispozitive conectate prin gateway)",
+                    "name": "Nume",
+                    "type": "Tip dispozitiv"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Nu s-a putut conecta la dispozitiv cu aceste detalii. Poate fi o problemă temporară sau datele pot fi incorecte. Dacă ați selectat o versiune specifică a protocolului, încercați 'auto' în schimb.",
             "does_not_need_hub": "Dispozitivul nu necesită gateway și unul a fost selectat. Vă rugăm să revizuiți alegerea.",
-            "needs_hub": "Dispozitivul necesită gateway și nu a fost selectat niciunul."
+            "needs_hub": "Dispozitivul necesită gateway și nu a fost selectat niciunul.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Configurare dispozitiv asistată de cloud SmartLife.",
                 "manual": "Furnizați manual informațiile de conectare ale dispozitivului.",
-                "cloud_fresh_login": "Configurare dispozitiv asistată de cloud SmartLife cu autentificare nouă."
+                "cloud_fresh_login": "Configurare dispozitiv asistată de cloud SmartLife cu autentificare nouă.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },
@@ -1217,7 +1233,7 @@
                     "12_hour": "12 ore",
                     "24_hour": "24 ore"
                 }
-            }            
+            }
         },
         "sensor": {
             "ambient_temperature": {
@@ -1639,4 +1655,3 @@
         }
     }
 }
-

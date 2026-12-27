@@ -242,6 +242,7 @@ entities:
                 value: Wedding Anniversary
           - value: Mode Scene
             hidden: true
+        optional: true
       - id: 21
         name: legacy_mode
         type: string

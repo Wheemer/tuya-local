@@ -63,6 +63,20 @@
                 "data": {
                     "name": "Nom"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Adreça IP o nom d'amfitrió",
+                    "device_id": "ID del dispositiu (o ID del dispositiu del centre per a dispositius connectats a través de la passarel·la)",
+                    "local_key": "Clau local",
+                    "protocol_version": "Versió del protocol (intenteu-ho automàticament si no es coneix)",
+                    "poll_only": "Només enquestes (proveu això si el vostre dispositiu no funciona completament)",
+                    "device_cid": "node_id o uuid del subdispositiu (per a dispositius connectats a través d'una passarel·la)",
+                    "name": "Nom",
+                    "type": "Tipus de dispositiu"
+                }
             }
         },
         "abort": {
@@ -73,7 +87,8 @@
         "error": {
             "connection": "No s'ha pogut connectar al vostre dispositiu amb aquests detalls. Podria ser una qüestió intermitent, o pot ser que siguin incorrectes. Si heu seleccionat una versió específica del protocol, proveu «auto».",
             "needs_hub": "El dispositiu necessita una passarel·la i no se n'ha seleccionat cap.",
-            "does_not_need_hub": "El dispositiu no necessita una passarel·la i se n'ha seleccionat una. Reviseu les vostres opcions."
+            "does_not_need_hub": "El dispositiu no necessita una passarel·la i se n'ha seleccionat una. Reviseu les vostres opcions.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "title": "Tuya Local",
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Configuració del dispositiu assistida amb el núvol SmartLife.",
                 "manual": "Proporciona manualment la informació de connexió al dispositiu.",
-                "cloud_fresh_login": "Inicia la sessió en un altre compte de núvol de SmartLife."
+                "cloud_fresh_login": "Inicia la sessió en un altre compte de núvol de SmartLife.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

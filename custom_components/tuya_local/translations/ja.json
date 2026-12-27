@@ -64,6 +64,20 @@
                 "data": {
                     "name": "名"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IPアドレスまたはホスト名",
+                    "device_id": "デバイスID（デバイスがハブ経由で接続されている場合はハブのdevice_id）",
+                    "local_key": "ローカルキー",
+                    "protocol_version": "プロトコルのバージョン (不明な場合はAutoを試してください)",
+                    "poll_only": "投票のみ (デバイスが動作しない場合)",
+                    "device_cid": "サブデバイスのnode_id又はuuid(デバイスがハブ経由で接続されている場合)",
+                    "name": "名",
+                    "type": "デバイスタイプ"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "このような詳細ではデバイスに接続できません。 断続的な問題である可能性もありますし、間違っている可能性もあります。特定のプロトコルバージョンを選択した場合は、代わりに「auto」を試してください。",
             "does_not_need_hub": "デバイスにはゲートウェイが必要なく、ゲートウェイが選択されました。",
-            "needs_hub": "デバイスにはゲートウェイが必要ですが、ゲートウェイが選択されていません。"
+            "needs_hub": "デバイスにはゲートウェイが必要ですが、ゲートウェイが選択されていません。",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "SmartLife クラウド支援デバイスのセットアップ。",
                 "manual": "デバイスの接続情報を手動で提供します。",
-                "cloud_fresh_login": "SmartLife クラウド支援デバイスのセットアップ (新しいログイン)。"
+                "cloud_fresh_login": "SmartLife クラウド支援デバイスのセットアップ (新しいログイン)。",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

@@ -64,6 +64,20 @@
                 "data": {
                     "name": "名稱"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IP位址或主機名",
+                    "device_id": "設備ID(或device_id網關,對於透過網關連接的設備）",
+                    "local_key": "Local key",
+                    "protocol_version": "協議版本（如果不清楚，請選擇自動）",
+                    "poll_only": "僅輪詢（如果設備無法正常運作，請選擇此項）",
+                    "device_cid": "子設備node_id或uuid（對於透過網關連接的設備）",
+                    "name": "名稱",
+                    "type": "設備類型"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "無法使用這些詳細資訊連接到您的裝置。這可能是間歇性問題，或資訊不正確。如果您選擇了特定的協議版本，請改為嘗試'auto'。",
             "does_not_need_hub": "設備不需要網關，但選擇了一個。請檢查您的選擇。",
-            "needs_hub": "設備需要網關，但未選擇。"
+            "needs_hub": "設備需要網關，但未選擇。",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "SmartLife雲端輔助設備設定。",
                 "manual": "手動提供設備連接資訊。",
-                "cloud_fresh_login": "SmartLife雲端輔助設備設定（新登入）。"
+                "cloud_fresh_login": "SmartLife雲端輔助設備設定（新登入）。",
+                "restore": "Restore an existing device configuration"
             }
         }
     },
@@ -121,7 +137,7 @@
                 },
                 "device": {
                     "name": "設備",
-                    "description": "要發送命令的紅外線設備。這是可選的，僅在命令保存時帶有設備时需要。" 
+                    "description": "要發送命令的紅外線設備。這是可選的，僅在命令保存時帶有設備时需要。"
                 }
             }
         }

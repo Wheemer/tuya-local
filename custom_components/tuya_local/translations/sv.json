@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Namn"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IP-adress eller värdnamn",
+                    "device_id": "Enhets-ID (eller hubbens enhets-ID för enheter anslutna via gateway)",
+                    "local_key": "Lokal nyckel",
+                    "protocol_version": "Protokoll version (prova auto om okänd)",
+                    "poll_only": "Endast polling (prova detta om din enhet inte fungerar helt)",
+                    "device_cid": "Sub-enhet node_id eller uuid (för enheter anslutna via gateway)",
+                    "name": "Namn",
+                    "type": "Enhetstyp"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Kan inte ansluta till din enhet med dessa uppgifter. Det kan vara ett intermittent problem, eller så kan de vara felaktiga. Om du valde en specifik protokollversion, prova 'auto' istället.",
             "does_not_need_hub": "Enheten behöver ingen gateway och en valdes. Vänligen granska dina val.",
-            "needs_hub": "Enheten behöver en gateway och ingen valdes."
+            "needs_hub": "Enheten behöver en gateway och ingen valdes.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "SmartLife cloud-assisterad enhetskonfiguration.",
                 "manual": "Ange enhetsanslutningsinformation manuellt.",
-                "cloud_fresh_login": "SmartLife cloud-assisterad enhetskonfiguration med ny inloggning."
+                "cloud_fresh_login": "SmartLife cloud-assisterad enhetskonfiguration med ny inloggning.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },
@@ -121,7 +137,7 @@
                 },
                 "device": {
                     "name": "Enhet",
-                    "description": "Den IR-enhet som kommandot ska skickas till. Detta är valfritt och endast nödvändigt om kommandot sparades med en enhet." 
+                    "description": "Den IR-enhet som kommandot ska skickas till. Detta är valfritt och endast nödvändigt om kommandot sparades med en enhet."
                 }
             }
         }
@@ -762,7 +778,6 @@
                     "24h": "24 timmar",
                     "30m": "30 minuter",
                     "1m": "1 minut"
-                    
                 }
             },
             "mopping": {

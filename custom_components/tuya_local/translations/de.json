@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Gerätename"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IP-Adresse oder Host-Name",
+                    "device_id": "Geräte-ID (device_id, oder device_id des Gateways für Geräte, die über ein Gateway angeschlossen sind)",
+                    "local_key": "Lokaler Schlüssel",
+                    "protocol_version": "Protokollversion (versuchen Sie auto, falls nicht bekannt)",
+                    "poll_only": "Nur Abfrage (versuchen Sie dies, wenn Ihr Gerät nicht vollständig funktioniert)",
+                    "device_cid": "Sub Geräte node_id oder uuid (für Geräte, die über ein Gateway angeschlossen sind)",
+                    "name": "Gerätename",
+                    "type": "Gerätetyp"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Mit diesen Angaben kann keine Verbindung zu Ihrem Gerät hergestellt werden. Es könnte sich um ein intermittierendes Problem handeln, oder die Angaben sind falsch. Wenn Sie eine bestimmte Protokollversion ausgewählt haben, versuchen Sie stattdessen 'auto'.",
             "does_not_need_hub": "Das Gerät benötigt kein Gateway und es wurde eines ausgewählt. ",
-            "needs_hub": "Das Gerät benötigt ein Gateway und es wurde keines ausgewählt."
+            "needs_hub": "Das Gerät benötigt ein Gateway und es wurde keines ausgewählt.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Cloud-gestützte Geräteeinrichtung von SmartLife.",
                 "manual": "Geben Sie manuell Informationen zur Geräteverbindung an.",
-                "cloud_fresh_login": "Cloud-gestützte Geräteeinrichtung von SmartLife mit einem frischen Login."
+                "cloud_fresh_login": "Cloud-gestützte Geräteeinrichtung von SmartLife mit einem frischen Login.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

@@ -20,3 +20,4 @@ entities:
           max: 86400
         mapping:
           - step: 1
+        optional: true

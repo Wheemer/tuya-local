@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Nama"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Alamat IP atau nama hos",
+                    "device_id": "ID Perangkat (device_id, atau device_id dari gateway untuk perangkat yang tersambung via gateway)",
+                    "local_key": "Kunci lokal (local_key)",
+                    "protocol_version": "Versi protokol (coba otomatis bila tidak diketahui)",
+                    "poll_only": "Hanya poll (Coba ini bila perangkat Anda tidak berfungsi secara penuh)",
+                    "device_cid": "node_id atau uuid sub perangkat (untuk perangkat yang tersambung via gateway)",
+                    "name": "Nama",
+                    "type": "Tipe perangkat"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Tidak dapat terkoneksi ke perangkat Anda dengan detail tersebut. Bisa jadi masalah sementara, atau mungkin salah. Jika Anda memilih versi protokol tertentu, coba 'otomatis' sebagai gantinya.",
             "does_not_need_hub": "Perangkat tidak memerlukan gateway dan satu telah dipilih. ",
-            "needs_hub": "Perangkat memerlukan gateway dan tidak ada yang dipilih."
+            "needs_hub": "Perangkat memerlukan gateway dan tidak ada yang dipilih.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Penyiapan perangkat berbantuan cloud SmartLife.",
                 "manual": "Berikan informasi koneksi perangkat secara manual.",
-                "cloud_fresh_login": "Penyiapan perangkat berbantuan cloud SmartLife dengan login baru."
+                "cloud_fresh_login": "Penyiapan perangkat berbantuan cloud SmartLife dengan login baru.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

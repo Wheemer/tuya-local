@@ -19,6 +19,15 @@ entities:
       - id: 104
         name: switch
         type: boolean
+      - id: 103
+        name: duration
+        type: integer
+        unit: s
+        range:
+          min: 0
+          max: 1790
+        mapping:
+          - step: 10.0
   - entity: sensor
     name: Temperature
     class: temperature

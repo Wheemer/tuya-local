@@ -47,6 +47,11 @@ class TuyaLocalEntity:
 
     @property
     def has_entity_name(self):
+        registry_entry = getattr(self, "registry_entry", None)
+        if registry_entry is not None:
+            options = registry_entry.options.get("tuya_local", {})
+            if options.get("legacy_full_name") is True:
+                return False
         return True
 
     @property

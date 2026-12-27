@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Név"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IP cím vagy állomásnév",
+                    "device_id": "Eszköz azonosító (device_id, vagy átjáró device_id)",
+                    "local_key": "Helyi kulcs (local_key)",
+                    "protocol_version": "Protokol verzió (hagyd auto-n, ha nem tudod)",
+                    "poll_only": "Csak olvasás (próbáld ki ezt, ha az eszköz nem működik rendesen)",
+                    "device_cid": "Aleszköz node_id vagy uuid (átjárón keresztül használt eszközök esetén)",
+                    "name": "Név",
+                    "type": "Eszköz típus"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "A megadott adatokkal nem sikerült kapcsolódni az eszközhöz. Lehet ideiglenes a probléma, vagy nem megfelelőek a megadott adatok. Ha egy adott protokoll verziót választottál, próbáld meg 'auto'-ra állítani.",
             "does_not_need_hub": "Az eszköznek nincs szüksége átjáróra",
-            "needs_hub": "Az eszköznek átjáróra van szüksége"
+            "needs_hub": "Az eszköznek átjáróra van szüksége",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "SmartLife felhő által támogatott eszközbeállítás.",
                 "manual": "Adja meg manuálisan az eszköz csatlakozási adatait.",
-                "cloud_fresh_login": "SmartLife felhő által támogatott eszközbeállítás, friss bejelentkezés."
+                "cloud_fresh_login": "SmartLife felhő által támogatott eszközbeállítás, friss bejelentkezés.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },
@@ -762,7 +778,6 @@
                     "24h": "24 óra",
                     "30m": "30 perc",
                     "1m": "1 perc"
-                    
                 }
             },
             "mopping": {

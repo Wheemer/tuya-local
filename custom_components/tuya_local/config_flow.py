@@ -40,7 +40,7 @@ from .const import (
 )
 from .device import TuyaLocalDevice
 from .helpers.config import get_device_id
-from .helpers.device_config import get_config
+from .helpers.device_config import available_configs, get_config
 from .helpers.log import log_json
 
 _LOGGER = logging.getLogger(__name__)
@@ -119,12 +119,15 @@ class ConfigFlowHandler(ConfigFlow, domain=DOMAIN):
                 return await self.async_step_cloud()
             if mode == "manual":
                 return await self.async_step_local()
+            if mode == "restore":
+                return await self.async_step_restore()
 
         # Build form
         fields: OrderedDict[vol.Marker, Any] = OrderedDict()
+        modes = ["cloud", "manual", "cloud_fresh_login", "restore"]
         fields[vol.Required("setup_mode")] = SelectSelector(
             SelectSelectorConfig(
-                options=["cloud", "manual", "cloud_fresh_login"],
+                options=modes,
                 mode=SelectSelectorMode.LIST,
                 translation_key="setup_mode",
             )
@@ -135,6 +138,57 @@ class ConfigFlowHandler(ConfigFlow, domain=DOMAIN):
             data_schema=vol.Schema(fields),
             errors=errors or {},
             last_step=False,
+        )
+
+    async def async_step_restore(self, user_input=None):
+        """Restore a known compatibility profile without requiring a live device.
+
+        This is intended for migration of already configured devices. Their
+        credentials and profile are supplied explicitly; runtime setup retries
+        the connection normally. No discovery or connection success is implied.
+        """
+
+        def profile_options():
+            return [
+                SelectOptionDict(value=cfg.config_type, label=cfg.name)
+                for filename in available_configs()
+                if filename.startswith("legacy_localtuya_")
+                for cfg in [get_config(filename.removesuffix(".yaml"))]
+            ]
+
+        profiles = await self.hass.async_add_executor_job(profile_options)
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_NAME): vol.All(str, vol.Length(min=1)),
+                vol.Required(CONF_DEVICE_ID): vol.All(str, vol.Length(min=1)),
+                vol.Required(CONF_HOST): vol.All(str, vol.Length(min=1)),
+                vol.Required(CONF_LOCAL_KEY): vol.All(str, vol.Length(min=16, max=16)),
+                vol.Required(CONF_PROTOCOL_VERSION, default="auto"): vol.In(
+                    ["auto"] + [str(v) for v in API_PROTOCOL_VERSIONS]
+                ),
+                vol.Required(CONF_POLL_ONLY, default=False): bool,
+                vol.Required(CONF_TYPE): SelectSelector(
+                    SelectSelectorConfig(options=profiles)
+                ),
+                vol.Optional(CONF_DEVICE_CID): vol.All(str, vol.Length(min=1)),
+            }
+        )
+        errors = {}
+        if user_input is not None:
+            try:
+                data = schema(user_input)
+            except vol.Invalid:
+                errors["base"] = "invalid_restore"
+            else:
+                await self.async_set_unique_id(get_device_id(data))
+                self._abort_if_unique_id_configured()
+                title = data.pop(CONF_NAME)
+                if data[CONF_PROTOCOL_VERSION] != "auto":
+                    data[CONF_PROTOCOL_VERSION] = float(data[CONF_PROTOCOL_VERSION])
+                data["restore_offline"] = True
+                return self.async_create_entry(title=title, data=data)
+        return self.async_show_form(
+            step_id="restore", data_schema=schema, errors=errors
         )
 
     async def async_step_cloud(

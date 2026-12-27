@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Nazwa"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Adres IP lub nazwa hosta",
+                    "device_id": "Device ID (lub device_id bramki dla urządzeń podłączonych poprzez bramkę)",
+                    "local_key": "Local key",
+                    "protocol_version": "Wersja protokołu (spróbuj auto jeśli nieznana)",
+                    "poll_only": "Poll only (spróbuj jeśli Twoje urządzenie nie działa w pełni)",
+                    "device_cid": "Sub device node_id lub uuid (dla urządzeń podłączonych poprzez bramkę)",
+                    "name": "Nazwa",
+                    "type": "Typ urządzenia"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Nie można podłączyć się do urządzenia z tymi danymi. To może być tymczasowy problem, lub mogą być one nieprawidłowe. Jeśli wybrałeś konkretną wersję protokołu, spróbuj zamiast tego 'auto'.",
             "does_not_need_hub": "Urządzenie nie potrzebuje bramy i taką wybrano. ",
-            "needs_hub": "Urządzenie wymaga bramy"
+            "needs_hub": "Urządzenie wymaga bramy",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Konfiguracja urządzenia SmartLife wspomagana chmurą.",
                 "manual": "Ręcznie podaj informacje o połączeniu urządzenia.",
-                "cloud_fresh_login": "Konfiguracja urządzenia SmartLife wspomagana chmurą (świeże logowanie)."
+                "cloud_fresh_login": "Konfiguracja urządzenia SmartLife wspomagana chmurą (świeże logowanie).",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Nom"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Adresse IP ou Nom d'hote",
+                    "device_id": "Device ID (ou device_id de la passerelle pour les appareils connectés via une passerelle)",
+                    "local_key": "Local key",
+                    "protocol_version": "Version du Protocole (Auto si inconnu)",
+                    "poll_only": "Poll only (Essayez ceci si votre appareil ne fonctionne pas complètement)",
+                    "device_cid": "node_id ou uuid de sous-appareil (Pour les appareils connectés via une passerelle)",
+                    "name": "Nom",
+                    "type": "Type d'appareil"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Impossible de se connecter à votre appareil avec ces détails. Il peut s'agir d'un problème intermittent, ou ils peuvent être incorrects. Si vous avez sélectionné une version de protocole spécifique, essayez 'auto' à la place.",
             "does_not_need_hub": "L'appareil n'a pas besoin de passerelle et une a été sélectionnée. ",
-            "needs_hub": "L'appareil a besoin d'une passerelle et aucune n'a été sélectionnée."
+            "needs_hub": "L'appareil a besoin d'une passerelle et aucune n'a été sélectionnée.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Configuration de l'appareil assistée par le cloud SmartLife.",
                 "manual": "Fournissez manuellement les informations de connexion de l’appareil.",
-                "cloud_fresh_login": "Configuration de l'appareil assistée par le cloud SmartLife (nouvelle connexion)."
+                "cloud_fresh_login": "Configuration de l'appareil assistée par le cloud SmartLife (nouvelle connexion).",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

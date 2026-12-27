@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock
 import probatio as vol
 import pytest
 from homeassistant.const import CONF_HOST, CONF_NAME
-from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.data_entry_flow import FlowResultType, InvalidData
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry
@@ -1714,3 +1714,90 @@ async def test_flow_integration_discovery_aborts_if_configured(hass):
     )
     assert result["type"] == "abort"
     assert result["reason"] == "already_configured"
+
+
+@pytest.mark.asyncio
+async def test_restore_known_profile_without_connection(hass, mocker, bypass_setup):
+    """An offline migration saves a known profile without probing hardware."""
+    connection = mocker.patch(
+        "custom_components.tuya_local.config_flow.async_test_connection",
+        side_effect=AssertionError("Offline restore must not contact hardware"),
+    )
+    flow = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": "user", "show_advanced_options": True}
+    )
+    flow = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {"setup_mode": "restore"}
+    )
+    assert flow["step_id"] == "restore"
+    result = await hass.config_entries.flow.async_configure(
+        flow["flow_id"],
+        {
+            CONF_NAME: "Restored device",
+            CONF_DEVICE_ID: "restore-device",
+            CONF_HOST: "192.0.2.1",
+            CONF_LOCAL_KEY: TESTKEY,
+            CONF_PROTOCOL_VERSION: "3.3",
+            CONF_TYPE: "legacy_localtuya_30cd1cc75c",
+        },
+    )
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert result["data"]["restore_offline"] is True
+    assert result["data"][CONF_PROTOCOL_VERSION] == 3.3
+    assert result["data"][CONF_LOCAL_KEY] == TESTKEY
+    assert result["result"].unique_id == "restore-device"
+    connection.assert_not_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("change", [{CONF_TYPE: "unknown"}, {CONF_LOCAL_KEY: "short"}])
+async def test_restore_rejects_invalid_configuration(hass, change):
+    """A saved profile and a correctly formed key are still required."""
+    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    flow = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {"setup_mode": "restore"}
+    )
+    with pytest.raises(InvalidData):
+        await hass.config_entries.flow.async_configure(
+            flow["flow_id"],
+            {
+                CONF_NAME: "Restored device",
+                CONF_DEVICE_ID: "restore-device",
+                CONF_HOST: "192.0.2.1",
+                CONF_LOCAL_KEY: TESTKEY,
+                CONF_PROTOCOL_VERSION: "auto",
+                CONF_TYPE: "legacy_localtuya_30cd1cc75c",
+                **change,
+            },
+        )
+
+
+@pytest.mark.asyncio
+async def test_restored_profile_loads_entities_while_offline(hass, mocker):
+    """Known offline profiles expose unavailable entities and retry in runtime."""
+    device = mocker.MagicMock()
+    device.has_returned_state = False
+    device.async_refresh = mocker.AsyncMock()
+    mocker.patch("custom_components.tuya_local.setup_device", return_value=device)
+    mocker.patch("custom_components.tuya_local.async_setup_services", new=AsyncMock())
+    forward = mocker.patch.object(hass.config_entries, "async_forward_entry_setups")
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=13,
+        minor_version=25,
+        title="Restored device",
+        unique_id="restore-device",
+        data={
+            CONF_DEVICE_ID: "restore-device",
+            CONF_HOST: "192.0.2.1",
+            CONF_LOCAL_KEY: TESTKEY,
+            CONF_PROTOCOL_VERSION: 3.3,
+            CONF_TYPE: "legacy_localtuya_30cd1cc75c",
+            "restore_offline": True,
+        },
+    )
+    entry.add_to_hass(hass)
+    assert await async_setup_entry(hass, entry)
+    forward.assert_awaited_once_with(entry, {"switch", "number"})
+    device.async_refresh.assert_not_awaited()
+    assert not device.has_returned_state

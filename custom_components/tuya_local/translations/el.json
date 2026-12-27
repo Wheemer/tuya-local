@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Όνομα"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Διεύθυνση IP ή όνομα",
+                    "device_id": "Device ID (ή device_id της gateway για συσκευές συνδεδεμένες μέσω gateway)",
+                    "local_key": "Local key",
+                    "protocol_version": "Έκδοση Πρωτοκόλλου (δοκιμάστε αυτόματο (auto) αν δεν το γνωρίζετε)",
+                    "poll_only": "Ανίχνευση μόνο (δοκιμάστε αυτό αν η συσκευή δε λειτουργεί πλήρως)",
+                    "device_cid": "Sub device node_id ή uuid (για συσκευές συνδεμένες μέσω gateway)",
+                    "name": "Όνομα",
+                    "type": "Τύπος συσκευής"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Αδυναμία σύνδεσης στη συσκευή σας με αυτά τα στοιχεία. Ίσως είναι προσωρινό πρόβλημα, ή τα στοιχεία που καταχωρίσατε είναι λάθος. Αν επιλέξατε μια συγκεκριμένη έκδοση πρωτοκόλλου, δοκιμάστε 'auto' αντί για αυτήν.",
             "does_not_need_hub": "Η συσκευή δεν χρειάζεται κάποιο gateway και επιλέχτηκε ένα. Παρακαλώ ελέγξτε τις επιλογές.",
-            "needs_hub": "Η συσκευή χρειάζεται gateway και δεν επιλέχτηκε κάποιο."
+            "needs_hub": "Η συσκευή χρειάζεται gateway και δεν επιλέχτηκε κάποιο.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Εγκατάσταση συσκευής υποβοηθούμενη απο το SmartLife cloud.",
                 "manual": "Εισάγετε χειροκίνητα τις πληροφορίες για τη σύνδεση της συσκευής.",
-                "cloud_fresh_login": "Εγκατάσταση συσκευής υποβοηθούμενη απο το SmartLife cloud με νέο λογαριασμό."
+                "cloud_fresh_login": "Εγκατάσταση συσκευής υποβοηθούμενη απο το SmartLife cloud με νέο λογαριασμό.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

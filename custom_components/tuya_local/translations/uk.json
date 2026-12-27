@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Назва"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IP-адреса або ім'я хоста",
+                    "device_id": "Ідентифікатор пристрою (device_id, або device_id шлюзу для пристроїв, підключених через шлюз)",
+                    "local_key": "Локальний ключ (local_key)",
+                    "protocol_version": "Версія протоколу (якщо не знаєте, спробуйте 'auto')",
+                    "poll_only": "Виключно опитування (спробуйте це, якщо ваш пристрій не зовсім працює)",
+                    "device_cid": "Sub device node_id або uuid (для пристроїв, підключених через шлюз)",
+                    "name": "Назва",
+                    "type": "Тип пристрою"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Неможливо підключитися до пристрою з цими даними. Це може бути тимчасовою проблемою або вони можуть бути неправильними. Якщо ви вибрали конкретну версію протоколу, спробуйте 'auto' замість цього.",
             "does_not_need_hub": "Пристрою не потрібен шлюз",
-            "needs_hub": "Для пристрою потрібен шлюз"
+            "needs_hub": "Для пристрою потрібен шлюз",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Хмарне налаштування пристрою SmartLife.",
                 "manual": "Вручну надайте інформацію про підключення пристрою.",
-                "cloud_fresh_login": "Хмарне налаштування пристрою SmartLife з новим входом."
+                "cloud_fresh_login": "Хмарне налаштування пристрою SmartLife з новим входом.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

@@ -334,3 +334,20 @@ class TestUnitFromAscii:
 
         _ = e.extra_state_attributes
         assert True  # The test passes if no exception is raised and we reach this line
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_legacy_full_name_is_opt_in(enabled):
+    """A migrated full display name can opt out of the device-name prefix."""
+    from types import SimpleNamespace
+
+    entity = DummyEntity()
+    entity.registry_entry = SimpleNamespace(
+        options={"tuya_local": {"legacy_full_name": enabled}}
+    )
+    assert entity.has_entity_name is (not enabled)
+
+
+def test_device_prefix_is_default_without_registry_entry():
+    """Normal device profiles keep their existing entity naming behavior."""
+    assert DummyEntity().has_entity_name is True

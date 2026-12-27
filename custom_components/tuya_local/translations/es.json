@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Nombre"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Dirección IP o nombre de host",
+                    "device_id": "Identificación del dispositivo (device_id, o device_id de la puerta de enlace para dispositivos conectados a través de una puerta de enlace)",
+                    "local_key": "Clave local (Local key)",
+                    "protocol_version": "Versión del protocolo (pruebe automático si no lo sabe)",
+                    "poll_only": "Solo encuesta (pruebe esto si su dispositivo no funciona completamente)",
+                    "device_cid": "Sub device node_id o uuid (para dispositivos conectados a través de una puerta de enlace)",
+                    "name": "Nombre",
+                    "type": "Tipo de dispositivo"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "No se puede conectar a su dispositivo con esos detalles. Podría ser un problema intermitente, o pueden ser incorrectos. Si seleccionó una versión de protocolo específica, pruebe 'auto' en su lugar.",
             "does_not_need_hub": "El dispositivo no necesita una puerta de enlace y se seleccionó una. ",
-            "needs_hub": "El dispositivo necesita una puerta de enlace y no se seleccionó ninguna."
+            "needs_hub": "El dispositivo necesita una puerta de enlace y no se seleccionó ninguna.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Configuración del dispositivo asistida por la nube SmartLife.",
                 "manual": "Proporcione manualmente información de conexión del dispositivo.",
-                "cloud_fresh_login": "Configuración del dispositivo asistida por la nube SmartLife con inicio de sesión fresco."
+                "cloud_fresh_login": "Configuración del dispositivo asistida por la nube SmartLife con inicio de sesión fresco.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

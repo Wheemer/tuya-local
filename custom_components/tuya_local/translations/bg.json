@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Име"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IP адрес или име на хост",
+                    "device_id": "Device ID (или Device ID шлюза, за устройства свързани чрез шлюз)",
+                    "local_key": "Локален ключ",
+                    "protocol_version": "Версия на протокола (опитайте автоматична, ако не е известна)",
+                    "poll_only": "Само анкетиране (опитайте това, ако устройството ви не работи напълно)",
+                    "device_cid": "Sub device node_id или uuid (за устройства свързани чрез шлюз)",
+                    "name": "Име",
+                    "type": "Тип устройство"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Не може да се свърже с вашето устройство с тези данни. Възможно е да става въпрос за прекъсване или данните да са неправилни. Ако сте избрали конкретна версия на протокола, опитайте 'auto' вместо това.",
             "does_not_need_hub": "Устройството не се нуждае от шлюз и беше избран такъв. ",
-            "needs_hub": "Устройството се нуждае от шлюз и не е избран нито един."
+            "needs_hub": "Устройството се нуждае от шлюз и не е избран нито един.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Настройка на устройство",
                 "manual": "Предоставете ръчно информация за връзката на устройството.",
-                "cloud_fresh_login": "Влезте в Tuya с нов акаунт"
+                "cloud_fresh_login": "Влезте в Tuya с нов акаунт",
+                "restore": "Restore an existing device configuration"
             }
         }
     },
@@ -728,7 +744,6 @@
                     "spanish": "Español",
                     "thai": "ภาษาไทย",
                     "turkish": "Türkçe",
-                    "polish": "Polski",
                     "vietnamese": "Tiếng Việt",
                     "english_au": "English (Australia)",
                     "english_ca": "English (Canada)",
@@ -763,7 +778,6 @@
                     "24h": "24 часа",
                     "30m": "30 минути",
                     "1m": "1 минута"
-                    
                 }
             },
             "mopping": {

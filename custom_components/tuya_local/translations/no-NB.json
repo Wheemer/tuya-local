@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Navn"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "IP addresse eller vertsnavn",
+                    "device_id": "Enhets-ID (device_id, eller device_id for gateway for enheter tilkoblet via gateway)",
+                    "local_key": "Lokal nøkkel",
+                    "protocol_version": "Protocol versjon (prøv auto hvis du der usikker)",
+                    "poll_only": "Kun poll (prøv dette hvis enhenten ikke virker ordentlig)",
+                    "device_cid": "Underenhets node_id eller uuid (for enheter tilkoblet via gateway)",
+                    "name": "Navn",
+                    "type": "Enhetstype"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Kunne ikke koble til enheten med de angitte detaljene. Det kan være en midlertidig feil, eller feil med detaljene angitt. Hvis du valgte en spesifikk protokollversjon, prøv 'auto' i stedet.",
             "does_not_need_hub": "Enheten trenger ikke en gateway",
-            "needs_hub": "Enheten trenger en gateway"
+            "needs_hub": "Enheten trenger en gateway",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "SmartLife sky-assistert enhetsoppsett.",
                 "manual": "Oppgi informasjon om enhetstilkobling manuelt.",
-                "cloud_fresh_login": "SmartLife sky-assistert enhetsoppsett med ny pålogging."
+                "cloud_fresh_login": "SmartLife sky-assistert enhetsoppsett med ny pålogging.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },

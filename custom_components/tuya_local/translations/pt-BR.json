@@ -64,6 +64,20 @@
                 "data": {
                     "name": "Nome"
                 }
+            },
+            "restore": {
+                "title": "Restore an existing device configuration",
+                "description": "Use this only for an already configured device and its known compatibility profile. Setup does not test connectivity; the integration will retry the connection normally.",
+                "data": {
+                    "host": "Endereço IP ou nome do host",
+                    "device_id": "Device ID (ou device_id do gateway para dispositivos conectados via gateway)",
+                    "local_key": "Chave Local",
+                    "protocol_version": "Versão do protocolo (tente auto se não souber)",
+                    "poll_only": "Pesquisar (tente isto se o seu dispositivo não funcionar totalmente)",
+                    "device_cid": "node_id ou uuid do sub-dispoitivo (para dispositivos conectados via gateway)",
+                    "name": "Nome",
+                    "type": "Tipo de dispositivo"
+                }
             }
         },
         "abort": {
@@ -74,7 +88,8 @@
         "error": {
             "connection": "Não foi possível conectar ao seu dispositivo com esses detalhes. Pode ser um problema intermitente ou eles podem estar incorretos. Se você selecionou uma versão de protocolo específica, tente 'auto' em vez disso.",
             "does_not_need_hub": "O dispositivo não precisa de gateway e um foi selecionado. ",
-            "needs_hub": "O dispositivo precisa de um gateway e nenhum foi selecionado."
+            "needs_hub": "O dispositivo precisa de um gateway e nenhum foi selecionado.",
+            "invalid_restore": "Check the device ID, host, 16-character local key, protocol and selected compatibility profile."
         }
     },
     "selector": {
@@ -82,7 +97,8 @@
             "options": {
                 "cloud": "Configuração do dispositivo assistido pela nuvem SmartLife.",
                 "manual": "Forneça manualmente informações de conexão do dispositivo.",
-                "cloud_fresh_login": "Configuração do dispositivo assistido pela nuvem SmartLife com novo login."
+                "cloud_fresh_login": "Configuração do dispositivo assistido pela nuvem SmartLife com novo login.",
+                "restore": "Restore an existing device configuration"
             }
         }
     },
