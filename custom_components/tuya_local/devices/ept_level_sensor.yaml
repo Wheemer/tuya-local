@@ -79,7 +79,7 @@ entities:
           min: 0
           max: 100
   - entity: switch
-    name: High level alarm
+    name: Drainage mode
     category: config
     icon: "mdi:water-alert"
     hidden: unavailable
@@ -97,7 +97,7 @@ entities:
             value: false
           - value: true
   - entity: switch
-    name: Low level alarm
+    name: Alarm sound suppression
     category: config
     icon: "mdi:water-alert"
     hidden: unavailable
