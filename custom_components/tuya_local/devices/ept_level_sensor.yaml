@@ -3,6 +3,7 @@ products:
   - id: npfinze0zsvta7aj
     manufacturer: EPT
     model: 3m ultrasonic
+  - id: duked3tftwmz7plx
 entities:
   - entity: sensor
     translation_key: status
@@ -77,6 +78,42 @@ entities:
         range:
           min: 0
           max: 100
+  - entity: switch
+    name: High level alarm
+    category: config
+    icon: "mdi:water-alert"
+    hidden: unavailable
+    dps:
+      - id: 14
+        type: boolean
+        optional: true
+        name: switch
+      - id: 14
+        type: boolean
+        optional: true
+        name: available
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
+  - entity: switch
+    name: Low level alarm
+    category: config
+    icon: "mdi:water-alert"
+    hidden: unavailable
+    dps:
+      - id: 15
+        type: boolean
+        optional: true
+        name: switch
+      - id: 15
+        type: boolean
+        optional: true
+        name: available
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true
   - entity: number
     name: Installation height
     category: config
