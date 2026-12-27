@@ -207,6 +207,17 @@ dp is used to signal an event, so when it is next sent, it should trigger
 automations even if it is the same value as previously sent. In that case
 the value needs to go to null in between when the device is not sending it.
 
+### `restore`
+
+Optional, defaults to false. For a writable boolean or integer configuration
+setting that firmware omits after a reset, opt in to saving values confirmed by
+local device reports. When a full local status query omits a saved setting, the
+integration reapplies that setting individually, with rate-limited retries. It does
+not send defaults, seed values from the cloud, or publish the saved value as a
+new device report. An actual device response is required to populate the
+setting's state. Pending user changes take precedence. Never opt in timers or
+actuators. Use only for configuration settings safe to reapply after a restart.
+
 ### `force`
 
 *Optional, default false.*

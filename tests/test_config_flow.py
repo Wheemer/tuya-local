@@ -1778,6 +1778,7 @@ async def test_restored_profile_loads_entities_while_offline(hass, mocker):
     device = mocker.MagicMock()
     device.has_returned_state = False
     device.async_refresh = mocker.AsyncMock()
+    device.async_prepare_settings_recovery = mocker.AsyncMock()
     mocker.patch("custom_components.tuya_local.setup_device", return_value=device)
     mocker.patch("custom_components.tuya_local.async_setup_services", new=AsyncMock())
     forward = mocker.patch.object(hass.config_entries, "async_forward_entry_setups")
@@ -1800,4 +1801,5 @@ async def test_restored_profile_loads_entities_while_offline(hass, mocker):
     assert await async_setup_entry(hass, entry)
     forward.assert_awaited_once_with(entry, {"switch", "number"})
     device.async_refresh.assert_not_awaited()
+    device.async_prepare_settings_recovery.assert_awaited_once()
     assert not device.has_returned_state

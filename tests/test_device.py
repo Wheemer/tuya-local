@@ -3,7 +3,7 @@ import logging
 from time import time
 
 import pytest
-from homeassistant.core import CoreState
+from homeassistant.core import CoreState, callback
 
 from custom_components.tuya_local.const import CONF_DEVICE_ID, DOMAIN
 from custom_components.tuya_local.device import TuyaLocalDevice, async_delete_device
@@ -443,18 +443,20 @@ def test_actually_start(subject, mocker, patched_hass):
 
 
 def test_start_starts_when_ha_running(subject, patched_hass, mocker):
-    # async_at_started checks the actual core state, not the cached property.
+    # Keep the callback marker used by the real method so HA executes it inline.
+    # Replacing it with an unmarked Mock races executor scheduling.
     patched_hass.state = CoreState.running
     patched_hass.is_running = True
-    listener = mocker.MagicMock()
-    subject._startup_listener = listener
-    subject.actually_start = mocker.MagicMock()
+    subject._startup_listener = mocker.MagicMock()
+    started = mocker.MagicMock()
 
-    # Call the function under test
+    @callback
+    def on_started(hass):
+        started(hass)
+
+    subject.actually_start = on_started
     subject.start()
-
-    # Did it actually start?
-    subject.actually_start.assert_called_once()
+    started.assert_called_once_with(patched_hass)
 
 
 def test_start_schedules_for_later_when_ha_starting(subject, patched_hass, mocker):
@@ -755,3 +757,47 @@ async def test_refresh_error_914_stays_quiet_when_rotating_protocols(
         await subject.async_refresh()
 
     assert caplog.text == ""
+
+
+async def test_opted_in_settings_require_fresh_full_poll_report(subject, mocker):
+    """Confirmed values persist separately while stale entity cache is invalidated."""
+    from custom_components.tuya_local.helpers.device_config import get_config
+
+    values = {"7": 100, "8": 0, "14": False, "15": True, "19": 1180, "21": 155}
+    subject._api.id = "oil_test_device"
+    subject._cached_state = values | {"updated_at": time()}
+    await subject.async_prepare_settings_recovery(
+        get_config("legacy_localtuya_7e74c58b3d"), "legacy_localtuya_7e74c58b3d"
+    )
+    assert subject._settings_recovery._confirmed == values
+    subject._api.status.return_value = {"dps": {"1": "normal", "2": 63, "22": 61}}
+    subject._refresh_cached_state()
+    assert all(subject.get_property(key) is None for key in values)
+    assert subject._settings_recovery._confirmed == values
+    assert subject.get_property("22") == 61
+
+
+async def test_recovery_disabled_for_timer_and_actuator_profiles(subject):
+    from custom_components.tuya_local.helpers.device_config import get_config
+
+    await subject.async_prepare_settings_recovery(
+        get_config("legacy_localtuya_58d7cf91ce"), "legacy_localtuya_58d7cf91ce"
+    )
+    assert subject._settings_recovery is None
+
+
+async def test_recovery_command_never_fabricates_state(subject):
+    subject._api.set_value.return_value = None
+    await subject.async_restore_property("19", 1180)
+    subject._api.set_value.assert_called_once_with("19", 1180, nowait=True)
+    assert subject.get_property("19") is None
+    assert subject._pending_updates == {}
+
+
+async def test_recovery_send_rechecks_pending_user_command(subject):
+    subject._pending_updates = {
+        "19": {"value": 1250, "sent": False, "updated_at": time()}
+    }
+    await subject.async_restore_property("19", 1180)
+    subject._api.set_value.assert_not_called()
+    assert subject.get_property("19") == 1250

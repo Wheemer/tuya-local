@@ -23,6 +23,7 @@ entities:
     dps:
       - id: 7
         name: value
+        restore: true
         type: integer
         unit: '%'
         range:
@@ -46,6 +47,7 @@ entities:
     dps:
       - id: 8
         name: value
+        restore: true
         type: integer
         unit: '%'
         range:
@@ -69,6 +71,7 @@ entities:
     dps:
       - id: 19
         name: value
+        restore: true
         type: integer
         unit: m
         range:
@@ -93,6 +96,7 @@ entities:
     dps:
       - id: 21
         name: value
+        restore: true
         type: integer
         unit: m
         range:
@@ -125,6 +129,7 @@ entities:
     dps:
       - id: 14
         name: switch
+        restore: true
         type: boolean
         optional: true
       - id: 14
@@ -142,6 +147,7 @@ entities:
     dps:
       - id: 15
         name: switch
+        restore: true
         type: boolean
         optional: true
       - id: 15
