@@ -60,6 +60,7 @@ entities:
         type: integer
         optional: true
         name: value
+        restore: true
         unit: "%"
         range:
           min: 0
@@ -73,6 +74,7 @@ entities:
         type: integer
         optional: true
         name: value
+        restore: true
         unit: "%"
         range:
           min: 0
@@ -87,6 +89,7 @@ entities:
         type: integer
         optional: true
         name: value
+        restore: true
         unit: m
         range:
           min: 100
@@ -103,6 +106,7 @@ entities:
         type: integer
         optional: true
         name: value
+        restore: true
         unit: m
         range:
           min: 100

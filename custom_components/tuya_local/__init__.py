@@ -1084,6 +1084,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         _LOGGER.error(NOT_FOUND, config[CONF_TYPE])
         return False
 
+    await device.async_prepare_settings_recovery(device_conf, entry.data[CONF_TYPE])
+
     entities = set()
     for e in device_conf.all_entities():
         entities.add(e.entity)

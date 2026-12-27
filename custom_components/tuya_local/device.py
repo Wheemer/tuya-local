@@ -15,6 +15,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.start import async_at_started
+from homeassistant.util import slugify
 
 from .const import (
     API_PROTOCOL_VERSIONS,
@@ -30,6 +31,7 @@ from .const import (
 from .helpers.config import get_device_id
 from .helpers.device_config import possible_matches
 from .helpers.log import log_json
+from .helpers.settings_recovery import SettingsRecovery
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -81,6 +83,7 @@ class TuyaLocalDevice(object):
         self._model = model
         self._children = []
         self._force_dps = []
+        self._settings_recovery = None
         self._product_ids = []
         self._running = False
         self._shutdown_listener = None
@@ -170,6 +173,44 @@ class TuyaLocalDevice(object):
         # The number of failures from a working protocol before retrying other protocols.
         self._AUTO_FAILURE_RESET_COUNT = 10
 
+    async def async_prepare_settings_recovery(self, config, config_type):
+        """Enable recovery only for explicitly opted-in writable settings."""
+        dps = {
+            dp.id: dp
+            for entity in config.all_entities()
+            for dp in entity.dps()
+            if entity.entity_category == "config"
+            and entity.entity in {"number", "switch"}
+            and dp.restore
+            and not dp._config.get("readonly", False)
+        }
+        if not dps:
+            return
+        self._settings_recovery = SettingsRecovery(
+            self._hass,
+            f"tuya_local.{slugify(self.unique_id)}.{config_type}.settings",
+            dps.values(),
+            self.async_restore_property,
+            self._get_pending_updates,
+            lambda: self._running,
+        )
+        await self._settings_recovery.async_load()
+        # This cache has only the initial actual status response at setup.
+        await self._settings_recovery.async_observe(self._cached_state)
+
+    async def async_restore_property(self, key, value):
+        """Write one missing setting without creating an optimistic state."""
+
+        def send():
+            if key not in self._get_pending_updates():
+                return self._api.set_value(key, value, nowait=True)
+            return None
+
+        await self._retry_on_failed_connection(
+            send,
+            f"Failed to recover configuration DP {key} for {self.name}",
+        )
+
     @property
     def name(self):
         return self._name
@@ -220,6 +261,8 @@ class TuyaLocalDevice(object):
     async def async_stop(self, event=None):
         _LOGGER.debug("Stopping monitor loop for %s", self.name)
         self._running = False
+        if self._settings_recovery is not None:
+            await self._settings_recovery.async_stop()
         self._children.clear()
         self._force_dps.clear()
         if self._refresh_task:
@@ -270,6 +313,12 @@ class TuyaLocalDevice(object):
                         log_json(poll),
                     )
                     full_poll = poll.pop("full_poll", False)
+                    if self._settings_recovery is not None:
+                        if full_poll:
+                            self._clear_unreported_settings(poll)
+                        await self._settings_recovery.async_observe(
+                            poll, full_poll=full_poll
+                        )
                     self._cached_state = self._cached_state | poll
                     self._cached_state["updated_at"] = time()
                     self._remove_properties_from_pending_updates(poll)
@@ -549,10 +598,18 @@ class TuyaLocalDevice(object):
     async def async_refresh(self):
         _LOGGER.debug("Refreshing device state for %s", self.name)
         if not self._running:
-            await self._retry_on_failed_connection(
+            report = await self._retry_on_failed_connection(
                 lambda: self._refresh_cached_state(),
                 f"Failed to refresh device state for {self.name}.",
             )
+            if (
+                self._settings_recovery is not None
+                and isinstance(report, dict)
+                and "Err" not in report
+            ):
+                await self._settings_recovery.async_observe(
+                    report.get("dps", {}), full_poll=True
+                )
 
     def get_property(self, dps_id):
         cached_state = self._get_cached_state()
@@ -578,10 +635,17 @@ class TuyaLocalDevice(object):
         self._last_connection = 0
         self._last_full_poll = 0
 
+    def _clear_unreported_settings(self, report):
+        """Do not pass off stored settings as fresh reports after a reset."""
+        if self._settings_recovery is not None:
+            for key in self._settings_recovery.configured_ids - report.keys():
+                self._cached_state.pop(key, None)
+
     def _refresh_cached_state(self):
         new_state = self._api.status()
         if new_state:
             if "Err" not in new_state:
+                self._clear_unreported_settings(new_state.get("dps", {}))
                 self._cached_state = self._cached_state | new_state.get("dps", {})
                 self._cached_state["updated_at"] = time()
                 for entity in self._children:
