@@ -1,0 +1,28 @@
+name: Preserve downstream compatibility and settings recovery
+
+'on':
+  push:
+    branches: [codex/localtuya-compatibility]
+  pull_request:
+    branches: [codex/localtuya-compatibility]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    if: github.repository == 'Wheemer/tuya-local'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - uses: astral-sh/setup-uv@v10.3.3
+      - name: Preserve existing interfaces and durable recovery
+        run: >-
+          uv run pytest tests/test_downstream_contract.py
+          tests/test_settings_recovery.py tests/test_device.py
+      - name: Run complete integration suite
+        run: uv run pytest

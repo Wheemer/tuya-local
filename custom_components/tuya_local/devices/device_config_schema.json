@@ -170,6 +170,11 @@
                                     "type": "boolean",
                                     "description": "true to try to force the device to send this dp with full polls. May cause instability if the device does not expect this, generally only works on power/current/voltage sensors for some smartplugs that do not send them by default. Default is false, which should not be specified explicitly to avoid clutter."
                                 },
+                                "restore": {
+                                    "type": "boolean",
+                                    "const": true,
+                                    "description": "Reapply locally confirmed configuration settings when a full status query omits them after a reset."
+                                },
                                 "persist": {
                                     "type": "boolean",
                                     "description": "false to clear the last known value of this dp before each full poll. Only needed for dps that are expected to disappear (become null), but not required to be specified for events as they are automatically only fired when explicitly received. Default is true, which should not be specified explicitly to avoid clutter."

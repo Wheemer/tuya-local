@@ -1,0 +1,468 @@
+{
+  "legacy_localtuya_103021f681": [
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_reset",
+      "dps": [
+        "101:option"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_switch_1",
+      "dps": [
+        "1:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_2ce7bc625a": [
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_carbon_dioxide",
+      "dps": [
+        "22:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_formaldehyde",
+      "dps": [
+        "20:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_humidity",
+      "dps": [
+        "19:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_pm2_5",
+      "dps": [
+        "2:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_temperature",
+      "dps": [
+        "18:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_volatile_organic_compounds",
+      "dps": [
+        "21:sensor"
+      ]
+    }
+  ],
+  "legacy_localtuya_30cd1cc75c": [
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_switch_1_timer",
+      "dps": [
+        "11:value"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_switch_1",
+      "dps": [
+        "1:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_3226ee4041": [
+    {
+      "platform": "binary_sensor",
+      "unique_id": "compatibility_contract_device-binary_sensor_fault",
+      "dps": [
+        "12:sensor"
+      ]
+    },
+    {
+      "platform": "light",
+      "unique_id": "compatibility_contract_device-light_light",
+      "dps": [
+        "108:rgbhsv",
+        "109:color_mode",
+        "109:legacy_mode",
+        "110:effect",
+        "111:brightness",
+        "11:switch"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_countdown",
+      "dps": [
+        "13:option"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_mist",
+      "dps": [
+        "103:option"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_countdown_left",
+      "dps": [
+        "14:sensor"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_power",
+      "dps": [
+        "1:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_50940271db": [
+    {
+      "platform": "fan",
+      "unique_id": "compatibility_contract_device-fan_fan",
+      "dps": [
+        "1:switch",
+        "3:speed"
+      ]
+    },
+    {
+      "platform": "light",
+      "unique_id": "compatibility_contract_device-light",
+      "dps": [
+        "9:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_58d7cf91ce": [
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_switch_1_timer",
+      "dps": [
+        "7:value"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_switch_1",
+      "dps": [
+        "1:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_7e74c58b3d": [
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_alarm_maximum",
+      "dps": [
+        "7:available",
+        "7:value"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_alarm_minimum",
+      "dps": [
+        "8:available",
+        "8:value"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_installation_height",
+      "dps": [
+        "19:available",
+        "19:value"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_maximum_liquid_depth",
+      "dps": [
+        "21:available",
+        "21:value"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_depth",
+      "dps": [
+        "2:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_liquid_level",
+      "dps": [
+        "22:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_liquid_state",
+      "dps": [
+        "1:sensor"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_lower_alarm",
+      "dps": [
+        "15:available",
+        "15:switch"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_upper_alarm",
+      "dps": [
+        "14:available",
+        "14:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_ae1f7c3946": [
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_switch_1_timer",
+      "dps": [
+        "9:value"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_power_on_behavior",
+      "dps": [
+        "38:option"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_switch_type",
+      "dps": [
+        "47:option"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_switch_1",
+      "dps": [
+        "1:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_b863b53db7": [
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_alarm_period",
+      "dps": [
+        "103:value"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_humidity_maximum",
+      "dps": [
+        "110:value"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_humidity_minimum",
+      "dps": [
+        "109:value"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_temperature_maximum",
+      "dps": [
+        "108:value"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_temperature_minimum",
+      "dps": [
+        "107:value"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_alarm_type",
+      "dps": [
+        "102:option"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_temperature_unit",
+      "dps": [
+        "112:option"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_volume",
+      "dps": [
+        "116:option"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_alarm_status",
+      "dps": [
+        "115:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_battery_status",
+      "dps": [
+        "101:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_humidity",
+      "dps": [
+        "106:sensor"
+      ]
+    },
+    {
+      "platform": "sensor",
+      "unique_id": "compatibility_contract_device-sensor_temperature",
+      "dps": [
+        "105:sensor"
+      ]
+    },
+    {
+      "platform": "siren",
+      "unique_id": "compatibility_contract_device-siren_alarm",
+      "dps": [
+        "103:duration",
+        "104:switch"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_humidity_alarm_enabled",
+      "dps": [
+        "114:switch"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_temperature_alarm_enabled",
+      "dps": [
+        "113:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_c1460ab032": [
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_switch_1_timer",
+      "dps": [
+        "9:value"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_light_mode",
+      "dps": [
+        "40:option"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_power_on_behavior",
+      "dps": [
+        "38:option"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_child_lock",
+      "dps": [
+        "41:switch"
+      ]
+    },
+    {
+      "platform": "switch",
+      "unique_id": "compatibility_contract_device-switch_switch_1",
+      "dps": [
+        "1:switch"
+      ]
+    }
+  ],
+  "legacy_localtuya_d5a38bd7bc": [
+    {
+      "platform": "fan",
+      "unique_id": "compatibility_contract_device-fan_fan",
+      "dps": [
+        "1:switch",
+        "3:speed"
+      ]
+    },
+    {
+      "platform": "light",
+      "unique_id": "compatibility_contract_device-light",
+      "dps": [
+        "9:switch"
+      ]
+    },
+    {
+      "platform": "number",
+      "unique_id": "compatibility_contract_device-number_timer",
+      "dps": [
+        "6:value"
+      ]
+    }
+  ],
+  "legacy_localtuya_d763442886": [
+    {
+      "platform": "light",
+      "unique_id": "compatibility_contract_device-light",
+      "dps": [
+        "20:switch",
+        "21:color_mode",
+        "21:effect",
+        "21:legacy_mode",
+        "22:brightness",
+        "25:legacy_scene"
+      ]
+    }
+  ],
+  "legacy_localtuya_f92837d7dd": [
+    {
+      "platform": "fan",
+      "unique_id": "compatibility_contract_device-fan_fan",
+      "dps": [
+        "1:switch",
+        "3:speed"
+      ]
+    },
+    {
+      "platform": "light",
+      "unique_id": "compatibility_contract_device-light",
+      "dps": [
+        "9:switch"
+      ]
+    },
+    {
+      "platform": "select",
+      "unique_id": "compatibility_contract_device-select_countdown",
+      "dps": [
+        "6:option"
+      ]
+    }
+  ]
+}
